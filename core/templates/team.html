@@ -1,0 +1,206 @@
+{% extends 'base.html' %} {% block content %}
+<style>
+  h2 {
+    margin-top: 40px;
+    color: #2c3e50;
+  }
+
+  .team-section {
+    margin-bottom: 40px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+  }
+
+.card {
+  position: relative;
+  background: linear-gradient(145deg, #0b0f1a, #020617);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  transition: 0.25s;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(99,102,241,0.25);
+}
+.color-1::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.color-2::before { background: linear-gradient(90deg, #059669, #34d399); }
+.color-3::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.color-4::before { background: linear-gradient(90deg, #dc2626, #f87171); }
+.color-5::before { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.color-6::before { background: linear-gradient(90deg, #db2777, #f472b6); }
+
+
+/* TOP COLOR LINE */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+}
+
+
+
+  .avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+
+.name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.designation {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.bio {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+
+  .links a {
+    margin: 0 5px;
+    text-decoration: none;
+    color: #3498db;
+    font-size: 14px;
+  }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.lead { background: rgba(239,68,68,0.2); color:#fca5a5; }
+.core { background: rgba(245,158,11,0.2); color:#fde68a; }
+.member { background: rgba(34,197,94,0.2); color:#86efac; }
+
+
+</style>
+
+<h1>Our Team</h1>
+
+<!-- Leads -->
+<div class="team-section">
+  <h2>Leads</h2>
+  <div class="team-grid">
+    {% for member in leads %}
+    <div class="card {% cycle 'color-1' 'color-2' 'color-3' 'color-4' 'color-5' 'color-6' %}">
+
+      {% if member.profile_image %}
+      <img src="{{ member.profile_image.url }}" class="avatar" />
+      {% else %}
+      <img
+        src="https://randomuser.me/api/portraits/{% if forloop.counter|divisibleby:2 %}women{% else %}men{% endif %}/{{ forloop.counter0|add:20 }}.jpg"
+      />
+
+      {% endif %}
+
+      <div class="badge lead">Lead</div>
+      <div class="name">{{ member.name }}</div>
+      <div class="designation">{{ member.designation }}</div>
+      <div class="bio">{{ member.bio|truncatewords:15 }}</div>
+
+      <div class="links">
+        {% if member.linkedin %}
+        <a href="{{ member.linkedin }}" target="_blank">LinkedIn</a>
+        {% endif %} {% if member.github %}
+        <a href="{{ member.github }}" target="_blank">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Core Team -->
+<div class="team-section">
+  <h2>Core Team</h2>
+  <div class="team-grid">
+    {% for member in core_team %}
+    <div class="card {% cycle 'color-1' 'color-2' 'color-3' 'color-4' 'color-5' 'color-6' %}">
+
+      {% if member.profile_image %}
+      <img src="{{ member.profile_image.url }}" class="avatar" />
+      {% else %}
+      <img
+        src="https://randomuser.me/api/portraits/{% if forloop.counter|divisibleby:2 %}women{% else %}men{% endif %}/{{ forloop.counter0|add:20 }}.jpg"
+      />
+
+      {% endif %}
+
+      <div class="badge core">Core</div>
+      <div class="name">{{ member.name }}</div>
+      <div class="designation">{{ member.designation }}</div>
+      <div class="bio">{{ member.bio|truncatewords:15 }}</div>
+
+      <div class="links">
+        {% if member.linkedin %}
+        <a href="{{ member.linkedin }}" target="_blank">LinkedIn</a>
+        {% endif %} {% if member.github %}
+        <a href="{{ member.github }}" target="_blank">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Members -->
+<div class="team-section">
+  <h2>Members</h2>
+  <div class="team-grid">
+    {% for member in members %}
+    <div class="card {% cycle 'color-1' 'color-2' 'color-3' 'color-4' 'color-5' 'color-6' %}">
+
+      {% if member.profile_image %}
+      <img src="{{ member.profile_image.url }}" class="avatar" />
+      {% else %}
+      <img
+        src="https://randomuser.me/api/portraits/{% if forloop.counter|divisibleby:2 %}women{% else %}men{% endif %}/{{ forloop.counter0|add:20 }}.jpg"
+      />
+
+      {% endif %}
+
+      <div class="badge member">Member</div>
+      <div class="name">{{ member.name }}</div>
+      <div class="designation">{{ member.designation }}</div>
+      <div class="bio">{{ member.bio|truncatewords:15 }}</div>
+
+      <div class="links">
+        {% if member.linkedin %}
+        <a href="{{ member.linkedin }}" target="_blank">LinkedIn</a>
+        {% endif %} {% if member.github %}
+        <a href="{{ member.github }}" target="_blank">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

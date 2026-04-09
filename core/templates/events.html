@@ -1,0 +1,235 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+
+<style>
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .header h2 {
+    font-family: "DM Serif Display", serif;
+    font-size: 28px;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    background: #6366f1;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  /* GRID */
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: start;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .card {
+  position: relative;
+  background: linear-gradient(145deg, #0b0f1a, #020617);
+  border-radius: 20px;
+  padding: 24px;
+  flex: 1 1 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 50px rgba(99,102,241,0.25);
+}
+
+/* TOP COLOR BAR (dynamic) */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+}
+
+/* COLOR VARIANTS */
+.workshop::before { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+.conference::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.hackathon::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.default::before { background: linear-gradient(90deg, #6b7280, #9ca3af); }
+
+/* DATE BOX */
+.date-box {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.05);
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.date-box span {
+  font-size: 11px;
+  color: #9ca3af;
+  display: block;
+}
+
+.date-box strong {
+  font-size: 20px;
+  color: white;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* badge colors */
+.workshop .badge { background: rgba(99,102,241,0.2); color:#c7d2fe; }
+.conference .badge { background: rgba(16,185,129,0.2); color:#6ee7b7; }
+.hackathon .badge { background: rgba(245,158,11,0.2); color:#fde68a; }
+.default .badge { background: rgba(107,114,128,0.2); color:#d1d5db; }
+
+/* CONTENT */
+.content {
+  margin-top: 70px;
+}
+
+.title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.meta {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 14px;
+}
+
+/* TAGS */
+.tags {
+  margin-top: 10px;
+}
+
+.tags span {
+  display: inline-block;
+  background: rgba(255,255,255,0.05);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  margin-right: 6px;
+  color: #cbd5f5;
+}
+
+/* BUTTON */
+.rsvp {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  border: 1px solid rgba(99,102,241,0.5);
+  border-radius: 10px;
+  color: #c7d2fe;
+  text-decoration: none;
+  font-size: 13px;
+}
+.color-1::before {
+  background: linear-gradient(90deg, #7c3aed, #a78bfa);
+}
+.color-2::before {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+.color-3::before {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+.color-4::before {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+.color-5::before {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+.color-6::before {
+  background: linear-gradient(90deg, #db2777, #f472b6);
+}
+
+</style>
+
+<div class="header">
+  <h2>Upcoming Events</h2>
+  <a href="/new-event/" class="btn">+ Create Event</a>
+</div>
+
+<div class="grid">
+
+    {% for event in events %}
+
+<div class="card color-{{ forloop.counter0|add:1|divisibleby:6|yesno:'1,2,3,4,5,6' }}">
+
+
+  <!-- Date -->
+  <div class="date-box">
+    <span>{{ event.date|date:"M" }}</span>
+    <strong>{{ event.date|date:"d" }}</strong>
+  </div>
+
+  <!-- Badge -->
+  <div class="badge">
+    {{ event.tags|upper }}
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="title">{{ event.title }}</div>
+    <div class="desc">{{ event.description|truncatewords:20 }}</div>
+
+    <div class="meta">
+      ⏰ {{ event.date|time:"h:i A" }} <br>
+      📍 {{ event.location }}
+    </div>
+
+    <!-- TAGS SPLIT -->
+    <div class="tags">
+  {% for tag in event.tag_list %}
+    <span>#{{ tag }}</span>
+  {% endfor %}
+    </div>
+  </div>
+
+  <a href="#" class="rsvp">RSVP →</a>
+
+</div>
+
+{% endfor %}
+
+
+
+</div>
+
+{% endblock %}

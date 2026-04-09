@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.header h2{
+  font-family:'DM Serif Display',serif;
+  font-size:28px;
+}
+
+.btn{
+  padding:10px 16px;
+  background:#6366f1;
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+}
+
+/* GRID */
+.grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: start;
+  max-width: 600px;
+  width: 100%;
+}
+.color-1::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.color-2::before { background: linear-gradient(90deg, #059669, #34d399); }
+.color-3::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.color-4::before { background: linear-gradient(90deg, #dc2626, #f87171); }
+.color-5::before { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.color-6::before { background: linear-gradient(90deg, #db2777, #f472b6); }
+
+/* CARD */
+.card{
+  position: relative;
+  background: linear-gradient(145deg, #0b0f1a, #020617);
+  padding: 22px;
+  border-radius: 18px;
+  transition: 0.25s;
+  flex: 1 1 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow: 0 12px 40px rgba(99,102,241,0.25);
+}
+
+/* TOP LINE */
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:4px;
+  width:100%;
+}
+
+
+/* CONTENT */
+.title{
+  font-family:'DM Serif Display', serif;
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.meta{
+  font-size:13px;
+  color:#9ca3af;
+  margin-bottom:10px;
+}
+
+.desc{
+  font-size:14px;
+  color:#9ca3af;
+  margin-bottom:14px;
+  line-height:1.6;
+}
+
+
+/* TAG */
+.tag{
+  display:inline-block;
+  background:#374151;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:12px;
+  margin-bottom:10px;
+}
+.github{
+  background:#111827;
+  color:#9ca3af;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.demo{
+  background:#6366f1;
+  color:white;
+}
+.tags span{
+  display:inline-block;
+  background: rgba(255,255,255,0.05);
+  padding:5px 10px;
+  border-radius:6px;
+  font-size:11px;
+  margin-right:6px;
+  margin-top:5px;
+}
+
+/* LINKS */
+.links{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.links a{
+  flex:1;
+  text-align:center;
+  padding:8px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.topline{
+  height:4px;
+  background:#fff;
+  width:100%;
+  border-radius:2px;
+  margin-bottom:15px;
+}
+</style>
+
+
+
+
+<div class="header">
+  <h2>Projects</h2>
+  <a href="{% url 'project_create' %}" class="btn">+ New Project</a>
+</div>
+
+<div class="grid">
+
+{% for project in projects %}
+<div class="card {% cycle 'color-1' 'color-2' 'color-3' 'color-4' 'color-5' 'color-6' %}">
+
+  <div class="title">{{ project.title }}</div>
+
+  <div class="meta">
+    👤 {{ project.created_by.username }} <br>
+    📅 {{ project.created_at|date:"M d, Y" }}
+  </div>
+
+  <div class="desc">
+    {{ project.description|truncatewords:20 }}
+  </div>
+
+  <!-- TECH STACK SPLIT -->
+  <div class="tags">
+    {% for tech in project.tech_stack.split %}
+      <span>#{{ tech }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="links">
+    <a href="{{ project.github_link }}" target="_blank" class="github">GitHub</a>
+
+    {% if project.demo_link %}
+      <a href="{{ project.demo_link }}" target="_blank" class="demo">Live Demo</a>
+    {% endif %}
+  </div>
+
+</div>
+{% endfor %}
+
+
+</div>
+
+{% endblock %}
